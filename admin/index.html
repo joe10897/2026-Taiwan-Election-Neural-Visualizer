@@ -327,6 +327,15 @@
 
   <main class="main-wrap">
 
+    <!-- Election Phase & Legal Status Banner -->
+    <div id="adminPhaseBanner" style="margin-bottom:18px; padding:12px 16px; border-radius:10px; background:rgba(194,116,93,0.12); border:1px solid var(--border-warm); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; font-size:12.5px; color:var(--fg-secondary);">
+      <div>
+        <strong style="color:var(--terracotta);">前台選務狀態：</strong>
+        <span id="adminPhaseText">偵測中...</span>
+      </div>
+      <span id="adminUnlockTimer" style="font-family:var(--font-mono); color:#f2b8a2; font-weight:600;">--</span>
+    </div>
+
     <!-- KPI Summary Row -->
     <div class="kpi-grid">
       <div class="kpi-card">
@@ -405,9 +414,9 @@
         name: '台北市',
         udnUrl: 'https://udn.com/vote2026/pollboard?city=Taipei',
         options: [
-          { id: 'kmt', name: '蔣萬安', camp: 'blue', baseVotes: 4337 },
-          { id: 'dpp', name: '沈伯洋', camp: 'green', baseVotes: 2596 },
-          { id: 'other', name: '其他', camp: 'other', baseVotes: 34 },
+          { id: 'kmt', name: '⑤ 蔣萬安', camp: 'blue', baseVotes: 4337 },
+          { id: 'dpp', name: '③ 沈伯洋', camp: 'green', baseVotes: 2596 },
+          { id: 'other', name: '其他 (①②④⑥)', camp: 'other', baseVotes: 34 },
           { id: 'undecided', name: '不知道 / 沒意見', camp: 'other', baseVotes: 85 }
         ]
       },
@@ -416,9 +425,9 @@
         name: '新北市',
         udnUrl: 'https://udn.com/vote2026/pollboard?city=NewTaipei',
         options: [
-          { id: 'kmt', name: '李四川', camp: 'blue', baseVotes: 3004 },
-          { id: 'dpp', name: '蘇巧慧', camp: 'green', baseVotes: 2532 },
-          { id: 'other', name: '其他', camp: 'other', baseVotes: 54 },
+          { id: 'kmt', name: '③ 李四川', camp: 'blue', baseVotes: 3004 },
+          { id: 'dpp', name: '① 蘇巧慧', camp: 'green', baseVotes: 2532 },
+          { id: 'other', name: '其他 (②蘇輝湟)', camp: 'other', baseVotes: 54 },
           { id: 'undecided', name: '不知道 / 沒意見', camp: 'other', baseVotes: 162 }
         ]
       },
@@ -427,8 +436,8 @@
         name: '桃園市',
         udnUrl: 'https://udn.com/vote2026/pollboard?city=Taoyuan',
         options: [
-          { id: 'kmt', name: '張善政', camp: 'blue', baseVotes: 3120 },
-          { id: 'dpp', name: '黃世杰', camp: 'green', baseVotes: 972 },
+          { id: 'kmt', name: '② 張善政', camp: 'blue', baseVotes: 3120 },
+          { id: 'dpp', name: '① 黃世杰', camp: 'green', baseVotes: 972 },
           { id: 'other', name: '其他', camp: 'other', baseVotes: 19 },
           { id: 'undecided', name: '不知道 / 沒意見', camp: 'other', baseVotes: 104 }
         ]
@@ -438,9 +447,9 @@
         name: '台中市',
         udnUrl: 'https://udn.com/vote2026/pollboard?city=Taichung',
         options: [
-          { id: 'kmt', name: '江啟臣', camp: 'blue', baseVotes: 2630 },
-          { id: 'dpp', name: '何欣純', camp: 'green', baseVotes: 2207 },
-          { id: 'other', name: '其他', camp: 'other', baseVotes: 41 },
+          { id: 'kmt', name: '③ 江啟臣', camp: 'blue', baseVotes: 2630 },
+          { id: 'dpp', name: '① 何欣純', camp: 'green', baseVotes: 2207 },
+          { id: 'other', name: '其他 (②洪麗華)', camp: 'other', baseVotes: 41 },
           { id: 'undecided', name: '不知道 / 沒意見', camp: 'other', baseVotes: 154 }
         ]
       },
@@ -449,9 +458,9 @@
         name: '台南市',
         udnUrl: 'https://udn.com/vote2026/pollboard?city=Tainan',
         options: [
-          { id: 'kmt', name: '謝龍介', camp: 'blue', baseVotes: 1812 },
-          { id: 'dpp', name: '陳亭妃', camp: 'green', baseVotes: 3201 },
-          { id: 'other', name: '其他', camp: 'other', baseVotes: 38 },
+          { id: 'kmt', name: '② 謝龍介', camp: 'blue', baseVotes: 1812 },
+          { id: 'dpp', name: '③ 陳亭妃', camp: 'green', baseVotes: 3201 },
+          { id: 'other', name: '其他 (①④)', camp: 'other', baseVotes: 38 },
           { id: 'undecided', name: '不知道 / 沒意見', camp: 'other', baseVotes: 112 }
         ]
       },
@@ -460,13 +469,45 @@
         name: '高雄市',
         udnUrl: 'https://udn.com/vote2026/pollboard?city=Kaohsiung',
         options: [
-          { id: 'kmt', name: '柯志恩', camp: 'blue', baseVotes: 2865 },
-          { id: 'dpp', name: '賴瑞隆', camp: 'green', baseVotes: 2845 },
-          { id: 'other', name: '其他', camp: 'other', baseVotes: 49 },
+          { id: 'kmt', name: '③ 柯志恩', camp: 'blue', baseVotes: 2865 },
+          { id: 'dpp', name: '⑤ 賴瑞隆', camp: 'green', baseVotes: 2845 },
+          { id: 'other', name: '其他 (①②④)', camp: 'other', baseVotes: 49 },
           { id: 'undecided', name: '不知道 / 沒意見', camp: 'other', baseVotes: 114 }
         ]
       }
     ];
+
+    function updateAdminPhaseStatus() {
+      const now = Date.now();
+      const blackoutStart = new Date('2026-11-18T00:00:00+08:00').getTime();
+      const votingStart = new Date('2026-11-28T08:00:00+08:00').getTime();
+      const votingEnd = new Date('2026-11-28T16:00:00+08:00').getTime();
+      const textEl = document.getElementById('adminPhaseText');
+      const timerEl = document.getElementById('adminUnlockTimer');
+      if (!textEl || !timerEl) return;
+
+      const fmt = (ms) => {
+        const s = Math.max(0, Math.floor(ms / 1000));
+        const h = String(Math.floor(s / 3600)).padStart(2, '0');
+        const m = String(Math.floor((s % 3600) / 60)).padStart(2, '0');
+        const sec = String(s % 60).padStart(2, '0');
+        return `${h}:${m}:${sec}`;
+      };
+
+      if (now >= blackoutStart && now < votingEnd) {
+        const stage = now < votingStart ? '選前法定民調封關期（前台已自動遮蔽民調與網路計票）' : '11/28 投票進行中（前台維持封關保護至 16:00）';
+        textEl.textContent = `${stage}｜本後台已設 robots.txt Disallow，僅供站長內部檢視，請勿公開截圖散布。`;
+        timerEl.textContent = `距 11/28 16:00 自動解封：${fmt(votingEnd - now)}`;
+      } else if (now >= votingEnd) {
+        textEl.textContent = '2026/11/28 16:00 投票已截止｜前台已自動解除封關，恢復完整歷史民調與開票回測模式。';
+        timerEl.textContent = '狀態：已解封（開票模式）';
+      } else {
+        textEl.textContent = '封關前常態觀測期｜系統將於 2026/11/18 00:00 自動啟動封關保護模式。';
+        timerEl.textContent = `距 11/18 封關：${fmt(blackoutStart - now)}`;
+      }
+    }
+    updateAdminPhaseStatus();
+    setInterval(updateAdminPhaseStatus, 1000);
 
     let liveData = {};
 
@@ -475,6 +516,21 @@
       el.textContent = msg;
       el.style.display = 'block';
       setTimeout(() => { el.style.display = 'none'; }, 2600);
+    }
+
+    async function fetchBatchAllCities() {
+      const startTime = performance.now();
+      try {
+        const res = await fetch(`${CF_WORKER_API_URL}?cityId=all&_t=${Date.now()}`, { cache: 'no-store' });
+        const latency = Math.round(performance.now() - startTime);
+        if (res.ok) {
+          const json = await res.json();
+          if (json && json.ok && json.allVotes) {
+            return { allVotes: json.allVotes, latency };
+          }
+        }
+      } catch (e) {}
+      return null;
     }
 
     async function fetchCityData(city) {
@@ -516,14 +572,25 @@
       let lastLatency = 0;
       let isAllOnline = true;
 
-      const promises = CITIES_DATA.map(async city => {
-        const result = await fetchCityData(city);
-        if (result.source.includes('Offline')) isAllOnline = false;
-        if (result.latency > 0) lastLatency = result.latency;
-        return { city, ...result };
-      });
-
-      const results = await Promise.all(promises);
+      let results = [];
+      const batch = await fetchBatchAllCities();
+      if (batch && batch.allVotes) {
+        lastLatency = batch.latency;
+        results = CITIES_DATA.map(city => ({
+          city,
+          votesMap: batch.allVotes[city.id] || {},
+          source: 'Cloudflare KV (Batch Online)',
+          latency: batch.latency
+        }));
+      } else {
+        const promises = CITIES_DATA.map(async city => {
+          const result = await fetchCityData(city);
+          if (result.source.includes('Offline')) isAllOnline = false;
+          if (result.latency > 0) lastLatency = result.latency;
+          return { city, ...result };
+        });
+        results = await Promise.all(promises);
+      }
       container.innerHTML = '';
 
       results.forEach(({ city, votesMap, source, latency }) => {
